@@ -52,7 +52,7 @@
 
 .projects {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
 	gap: var(--padding);
 	margin-inline: var(--edge-padding) calc(var(--edge-padding) - 0.15rem);
 	padding-block: var(--padding);
@@ -65,4 +65,10 @@
 	height: 30rem;
 
 	&:hover { border: calc(2 * var(--stroke)) solid var(--michael-purple); }
+}
+
+/* Anchor these hero images to the bottom-left corner of their container */
+.projectlink:is([href="/jackfir/"], [href="/shiftingseasons/"], [href="/pansycrazes/"]) .imagecontainer img {
+	object-position: left bottom;
+	transform-origin: left bottom;
 }

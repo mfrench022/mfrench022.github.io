@@ -199,6 +199,15 @@ button {
 		transition: transform var(--transition);
 		will-change: transform;
 	}
+
+	iframe {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
 }
 
 .projectcontainer:hover .imagecontainer img { transform: scale(1.1); }
