@@ -52,7 +52,8 @@
 
 .projects {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+	/* Min 24rem per column, but never narrower than half the row: caps at 2 columns */
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, max(24rem, calc((100% - var(--padding)) / 2))), 1fr));
 	gap: var(--padding);
 	margin-inline: var(--edge-padding) calc(var(--edge-padding) - 0.15rem);
 	padding-block: var(--padding);
