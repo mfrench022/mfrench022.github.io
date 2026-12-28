@@ -41,6 +41,24 @@ body {
 	.projectcontainer { min-height: 30rem; }
 }
 
+.imagecontainer {
+	/* position: relative; */
+}
+
+.img-caption {
+	font-size: var(--text-ui-sm);
+	color: var(--text-muted);
+	height: auto;
+	background-color: var(--michael-gray);
+	padding-inline: var(--padding);
+	padding-block: calc(var(--padding) / 6);
+	margin: 0;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	border-block-start: var(--border);
+}
+
 /* -------- Fixed footer -------- */
 
 footer {
