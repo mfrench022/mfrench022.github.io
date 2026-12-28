@@ -114,6 +114,24 @@ button {
 		outline-offset: -0.15rem;
 	}
 
+	/* Selected: a toggle that's on (e.g. ABOUT while the bio is open).
+	   Keyed to ARIA state so it always matches what's announced. */
+	&[aria-expanded="true"],
+	&[aria-pressed="true"],
+	&[aria-current] {
+		background-color: var(--michael-purple);
+		color: var(--michael-gray);
+		-webkit-text-stroke: none;
+		box-shadow: inset 0 0 0.2rem var(--michael-black);
+		border: var(--stroke) solid var(--michael-black);
+	}
+
+	&:is([aria-expanded="true"], [aria-pressed="true"], [aria-current]):hover {
+		color: var(--michael-gray);
+		-webkit-text-stroke-color: var(--michael-black);
+		outline-color: var(--michael-black);
+	}
+
 	/* Center labels on the cap height so all-caps text sits optically centered */
 	a, h3 {
 		display: block;
