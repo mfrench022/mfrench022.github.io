@@ -29,6 +29,9 @@ body {
 	gap: var(--padding);
 	margin-inline: var(--edge-padding);
 	padding-block: calc(var(--padding) / 2);
+	position: relative;
+	z-index: 1; /* above the bio layer */
+	background-color: var(--site-bg);
 	transition: var(--transition);
 }
 
@@ -43,6 +46,7 @@ body {
 footer {
 	position: fixed;
 	inset-block-end: 0;
+	z-index: 100; /* above page content (1) and the bio layer (0), like the nav */
 	display: flex;
 	align-items: center;
 	width: 100%;

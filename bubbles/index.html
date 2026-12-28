@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="../projectstyle.css">
   <script defer src="../contactCopy.js"></script>
   <script defer src="../cursor.js"></script>
+  <script defer src="../aboutToggle.js"></script>
 </head>
 <body>
   <div class="custom-cursor" aria-hidden="true">
@@ -35,11 +36,23 @@
     <div class="cd">ux + visual<br>designer</div>
   </header>
 
+  <!-- Collapsed by default; .is-open (set by aboutToggle.js) reveals the bio -->
+  <div class="bio-reveal" id="bio-reveal">
+    <div class="bio-reveal-clip">
+      <section class="hero-bio">
+        <img class="hero-headshot" src="../images/mfheadshot.jpeg" alt="Michael French">
+        <p>
+          hey, i’m michael! i’m a multidisciplinary graphic designer with a unique background in science communications and marine biology. i’m focused on creating intuitive digital experiences and brand communications that turn complex ideas and systems into clear, thoughtful, and engaging interactions. my work builds on a strong foundation in typography, creative coding, motion graphics, branding, and data visualization. when i’m not designing, you can find me practicing one of my eclectic hobbies like scuba diving, playing violin, printmaking, or crafting.
+        </p>
+      </section>
+    </div>
+  </div>
+
   <div class="filter-container">
     <nav class="filter-bar">
-      <a href="../"><button><h3>ALL PROJECTS</h3></button></a>
-      <a href="../jackfir/"><button><h3>PREV.</h3></button></a>
-      <a href="../gutcheck/"><button><h3>NEXT</h3></button></a>
+      <a href="../"><button><h3>↵ ALL PROJECTS</h3></button></a>
+      <a href="../jackfir/"><button><h3>← PREV.</h3></button></a>
+      <a href="../gutcheck/"><button><h3>NEXT →</h3></button></a>
     </nav>
   </div>
 
@@ -97,11 +110,13 @@
   <footer>
     <div class="filter-bar-buttons">
       <!-- <button><a href=""><h3>VISUALS</h3></a></button> -->
+      <button type="button" class="about-toggle" aria-expanded="false" aria-controls="bio-reveal"><h3>ABOUT</h3></button>
       <button><a href="../resume/MichaelFrench_Resume_26.pdf" target="_blank"><h3>RESUME</h3></a></button>
       <button><a href="mailto:michael@michaelfrench.co"><h3>CONTACT</h3></a></button>
       <button><a href="https://www.linkedin.com/in/michael-french-66b8b2169/" target="_blank"><h3>LINKEDIN</h3></a></button>
-      <button><a href="https://www.instagram.com/michaelfrench.co/" target="_blank"><h3>INSTAGRAM</h3></a></button>
+      <!-- <button><a href="https://www.instagram.com/michaelfrench.co/" target="_blank"><h3>INSTAGRAM</h3></a></button> -->
     </div>
   </footer>
+
 </body>
 </html>

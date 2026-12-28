@@ -1,8 +1,31 @@
-// Shows/hides the homepage bio. The slide itself is CSS (.bio-reveal in home.css).
+// Shows/hides the about bio (homepage + project pages). The slide itself is CSS
+// (.bio-reveal in style.css); this toggles the state and keeps --bio-height
+// in sync with the bio's real height.
 (() => {
   const button = document.querySelector('.about-toggle');
   const reveal = document.getElementById('bio-reveal');
-  if (!button || !reveal) return;
+  const clip = reveal && reveal.querySelector('.bio-reveal-clip');
+  const bio = reveal && reveal.querySelector('.hero-bio');
+  if (!button || !reveal || !clip || !bio) return;
+
+  // CSS can't transition to height: auto (or overshoot it), so measure the
+  // bio and hand CSS a pixel value. Re-measure whenever the bio resizes
+  // (viewport changes, fonts/images loading).
+  const setHeight = () => {
+    reveal.style.setProperty('--bio-height', `${bio.offsetHeight}px`);
+  };
+
+  new ResizeObserver(() => {
+    if (!reveal.classList.contains('is-open')) return setHeight();
+
+    // While open, snap to the new height instead of jiggling.
+    clip.classList.add('no-transition');
+    setHeight();
+    clip.offsetHeight; // apply the new height before transitions come back
+    clip.classList.remove('no-transition');
+  }).observe(bio);
+
+  setHeight();
 
   button.addEventListener('click', () => {
     const open = reveal.classList.toggle('is-open');

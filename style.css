@@ -176,6 +176,105 @@ button {
 	}
 }
 
+/* ---------------------------------------------------------------
+   About reveal (homepage + project pages): the bio sits on a lower
+   layer inside a clip whose height animates 0 -> the bio's height
+   (--bio-height, measured by aboutToggle.js). Closed, it takes no
+   space (like display: none); open, the nav + content below slide
+   down to uncover it. The bio stays pinned to the top of the clip,
+   so it reads as revealed, not moving.
+   --------------------------------------------------------------- */
+
+.bio-reveal {
+	/* ---- Tweak the motion here ---- */
+	--reveal-open-duration: 650ms;
+	--reveal-close-duration: 550ms;
+
+	/* Opening: overshoots ~8% past full height, rebounds, settles.
+	   Values above 1 = past the target. */
+	--reveal-open-ease: linear(
+		0, 0.22 8%, 0.55 18%, 0.86 29%, 1.04 40%, 1.08 47%,
+		1.06 54%, 1.0 63%, 0.98 72%, 0.99 84%, 1
+	);
+
+	/* Closing: accelerates shut, then the nav bounces back open ~6%
+	   and drops again. (Values can't go above 1 here — that would be
+	   a negative height — so the "jiggle" is a dip back below 1.) */
+	--reveal-close-ease: linear(
+		0, 0.08 12%, 0.3 30%, 0.68 50%, 1 64%,
+		0.95 73%, 0.94 77%, 0.97 86%, 1
+	);
+
+	position: relative;
+	z-index: 0; /* beneath the nav (100) and page content (1) */
+	visibility: hidden; /* keeps the collapsed bio out of tab order + screen readers */
+	/* closing: hide only after the slide finishes */
+	transition: visibility 0s linear var(--reveal-close-duration);
+
+	&.is-open {
+		visibility: visible;
+		transition: visibility 0s; /* opening: show immediately */
+	}
+}
+
+/* The box that actually collapses. It has no padding, border or margin
+   of its own, so at height 0 it is truly 0px tall; .hero-bio's spacing
+   lives inside it and gets clipped. */
+.bio-reveal-clip {
+	height: 0;
+	overflow: hidden; /* clip the bio while partly open */
+	transition: height var(--reveal-close-duration) var(--reveal-close-ease);
+
+	.is-open > & {
+		height: var(--bio-height, auto);
+		transition: height var(--reveal-open-duration) var(--reveal-open-ease);
+	}
+
+	/* Set briefly by JS when the bio resizes while open, so a window
+	   resize doesn't trigger the jiggle */
+	&.no-transition { transition: none; }
+
+	@media (prefers-reduced-motion: reduce) {
+		&, .is-open > & { transition: none; }
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bio-reveal, .bio-reveal.is-open { transition: none; }
+}
+
+.hero-bio {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	column-gap: var(--padding);
+	/* max-width: 52rem; */
+	/* Vertical spacing is padding, not margin, so it collapses with the row */
+	margin-inline: var(--edge-padding) calc(var(--edge-padding) - 0.15rem);
+	padding-block: calc(3 * var(--padding)) calc(4 * var(--padding));
+	padding-inline: 0;
+	/* background-color: green; */
+	width: calc(100% - 2 * var(--edge-padding));
+	width: auto;
+	transition: var(--transition);
+
+	p {
+		background-color: var(--michael-gray);
+		padding: var(--padding);
+		border: var(--border);
+		border-radius: var(--radius);
+		max-width: 60ch;
+	}
+}
+
+.hero-headshot {
+	width: 25vw;
+	max-width: 15rem;
+	aspect-ratio: 1;
+	border: var(--border);
+	border-radius: 50%;
+}
+
 /* -------- Project cards (homepage links + project page panels) -------- */
 
 .projectlink,
